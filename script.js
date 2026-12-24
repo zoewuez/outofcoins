@@ -127,7 +127,7 @@ function buildMessage() {
     `Time: ${v("time")}`,
     `Service: ${v("service")}`,
   ];
-  if (v("notes")) lines.push(`Notes: ${v("notes")}`);
+  if (v("notes")) lines.push(`Details: ${v("notes")}`);
   return lines.join("\n");
 }
 
