@@ -4,7 +4,7 @@
 // ============================================================
 const BUSINESS_PHONE = "16466629501";
 // EDIT: business name used at the top of each text message
-const BUSINESS_NAME = "[Business Name]";
+const BUSINESS_NAME = "OutOfCoins";
 
 // ---------- Phone links ----------
 const prettyPhone = (d) => {
