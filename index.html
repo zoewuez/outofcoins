@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: business name -->
+  <title>[Business Name] · Laundry Pickup & Delivery in Chinatown</title>
+  <meta name="description" content="Family-run laundry pickup and delivery serving Chinatown, Manhattan. Request a pickup online or by text.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <!-- EDIT: business name -->
+      <a href="#top" class="brand">[Business Name]</a>
+      <a class="btn btn-call" href="tel:+16466629501" data-phone-link="tel">📞 <span data-phone-text>(646) 662-9501</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ========== HOME / WELCOME ========== -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Family-run · Chinatown, Manhattan</p>
+        <h1>Laundry pickup &amp; delivery, right to your door.</h1>
+        <p class="lead">
+          We're a neighborhood family business. Tell us when to come by, we'll pick up
+          your laundry, and bring it back to you clean and folded.
+        </p>
+        <div class="hero-actions">
+          <a href="#request" class="btn btn-primary">Request a Pickup</a>
+          <a href="sms:+16466629501" class="btn btn-secondary" data-phone-link="sms">💬 Text Us</a>
+        </div>
+
+        <ol class="steps">
+          <li><span class="step-num">1</span><div><strong>Request</strong><br>Fill out the short form below.</div></li>
+          <li><span class="step-num">2</span><div><strong>We confirm</strong><br>We call or text you to confirm the time.</div></li>
+          <li><span class="step-num">3</span><div><strong>Pickup &amp; return</strong><br>We collect and bring your laundry back.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== SERVICES & PRICING ========== -->
+    <!-- EDIT: change service names, descriptions, and prices below -->
+    <section id="services" class="section">
+      <div class="wrap">
+        <h2>Services &amp; Pricing</h2>
+        <p class="section-note">Prices are being finalized. Call or text us for a current quote.</p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Wash &amp; Fold</h3>
+            <p>[Short description of this service.]</p>
+            <p class="price">[Price — to be confirmed]</p>
+          </article>
+          <article class="card">
+            <h3>Bedding &amp; Comforters</h3>
+            <p>[Short description of this service.]</p>
+            <p class="price">[Price — to be confirmed]</p>
+          </article>
+          <article class="card">
+            <h3>[Service Name]</h3>
+            <p>[Short description of this service.]</p>
+            <p class="price">[Price — to be confirmed]</p>
+          </article>
+        </div>
+
+        <div class="info-box">
+          <p><strong>Pickup &amp; delivery fee:</strong> [To be confirmed]</p>
+          <p><strong>Minimum order:</strong> [To be confirmed]</p>
+          <p><strong>Turnaround time:</strong> [To be confirmed]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICE AREA ========== -->
+    <!-- EDIT: add or remove neighborhoods below -->
+    <section id="area" class="section section-alt">
+      <div class="wrap">
+        <h2>Where We Pick Up</h2>
+        <p>We currently serve these Manhattan neighborhoods:</p>
+        <ul class="area-list">
+          <li>Chinatown</li>
+          <li>[Neighborhood]</li>
+          <li>[Neighborhood]</li>
+          <li>[Neighborhood]</li>
+        </ul>
+        <p class="section-note">Not sure if we cover your street? Just call or text and ask.</p>
+      </div>
+    </section>
+
+    <!-- ========== PICKUP REQUEST FORM ========== -->
+    <section id="request" class="section">
+      <div class="wrap narrow">
+        <h2>Request a Pickup</h2>
+        <p>Fill this out and we'll contact you to confirm. <strong>Fields marked * are required.</strong></p>
+
+        <form id="pickup-form" novalidate>
+          <div class="field">
+            <label for="name">Your name *</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <p class="error" id="name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number *</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(212) 555-0123" required>
+            <p class="error" id="phone-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="address">Pickup street address *</label>
+            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="123 Example St" required>
+            <p class="error" id="address-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="apt">Apartment / unit number</label>
+            <input id="apt" name="apt" type="text" placeholder="e.g. 4B (leave blank if none)">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="day">Preferred pickup day *</label>
+              <input id="day" name="day" type="date" required>
+              <p class="error" id="day-error"></p>
+            </div>
+            <div class="field">
+              <label for="time">Preferred time *</label>
+              <!-- EDIT: change time windows to match your actual hours -->
+              <select id="time" name="time" required>
+                <option value="">Choose a time…</option>
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Evening</option>
+                <option>Any time</option>
+              </select>
+              <p class="error" id="time-error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="service">Service requested *</label>
+            <!-- EDIT: keep these matching the Services section -->
+            <select id="service" name="service" required>
+              <option value="">Choose a service…</option>
+              <option>Wash &amp; Fold</option>
+              <option>Bedding &amp; Comforters</option>
+              <option>[Service Name]</option>
+              <option>Not sure / Other</option>
+            </select>
+            <p class="error" id="service-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="notes">Laundry instructions <span class="optional">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="4" placeholder="e.g. cold wash only, ring buzzer 4B, leave with doorman"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Continue</button>
+          <p class="form-note">Next, your phone's texting app will open with your request already written. Tap <strong>Send</strong> to send it to us.</p>
+        </form>
+
+        <!-- ========== CONFIRMATION SCREEN ========== -->
+        <div id="confirmation" class="confirmation" hidden tabindex="-1">
+          <div class="confirm-icon" aria-hidden="true">✓</div>
+          <h2>Almost done!</h2>
+
+          <div class="notice">
+            <p><strong>Your pickup is NOT final yet.</strong></p>
+            <p>We will call or text you to confirm the day and time. Your pickup is only scheduled once we confirm.</p>
+          </div>
+
+          <p class="send-reminder">
+            <strong>Did you press Send in your texting app?</strong><br>
+            We only get your request after the text is sent. If the app didn't open, tap below:
+          </p>
+          <a id="sms-again" class="btn btn-primary btn-block" href="#">💬 Send Request by Text</a>
+          <button id="copy-btn" type="button" class="btn btn-secondary btn-block">Copy request text</button>
+          <p class="form-note">On a computer? Copy the text and send it to <a href="sms:+16466629501" data-phone-link="sms" data-phone-text>(646) 662-9501</a>, or just call us.</p>
+
+          <h3>Your request</h3>
+          <pre id="summary" class="summary"></pre>
+
+          <button id="edit-btn" type="button" class="btn btn-link">← Change my request</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <!-- EDIT: business name, hours -->
+      <p class="footer-name">[Business Name]</p>
+      <p>Family-run laundry pickup &amp; delivery · Chinatown, Manhattan</p>
+      <p>Call or text: <a href="tel:+16466629501" data-phone-link="tel" data-phone-text>(646) 662-9501</a></p>
+      <p>Hours: [To be confirmed]</p>
+    </div>
+  </footer>
+
+  <!-- Sticky call button for phones -->
+  <nav class="sticky-contact" aria-label="Contact us">
+    <a href="tel:+16466629501" data-phone-link="tel">📞 Call</a>
+    <a href="sms:+16466629501" data-phone-link="sms">💬 Text</a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
