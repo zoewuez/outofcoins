@@ -4,7 +4,7 @@
 // ============================================================
 const BUSINESS_PHONE = "16466629501";
 // EDIT: business name used in each request email
-const BUSINESS_NAME = "OutOfCoins";
+const BUSINESS_NAME = "outofcoins";
 // EDIT: where pickup requests are emailed (sent via formsubmit.co)
 const BUSINESS_EMAIL = "contact@outofcoins.com";
 
