@@ -131,9 +131,24 @@ function buildMessage() {
 const mailLink = (body) =>
   `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent("Pickup request")}&body=${encodeURIComponent(body)}`;
 
+// The email service can take up to a minute or more, so keep the customer informed.
+const sendingNote = document.getElementById("sending-note");
+let slowTimers = [];
 function setSending(on) {
   submitBtn.disabled = on;
   submitBtn.querySelector(".btn-label").textContent = on ? "Sending…" : "Send pickup request";
+  slowTimers.forEach(clearTimeout);
+  slowTimers = [];
+  sendingNote.hidden = true;
+  if (on) {
+    slowTimers.push(setTimeout(() => {
+      sendingNote.textContent = "Still sending… this can take up to a minute. Please keep this page open.";
+      sendingNote.hidden = false;
+    }, 4000));
+    slowTimers.push(setTimeout(() => {
+      sendingNote.textContent = "Almost there… thanks for your patience. Please don't close this page.";
+    }, 40000));
+  }
 }
 
 function showSendError(message) {
