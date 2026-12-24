@@ -5,10 +5,8 @@
 const BUSINESS_PHONE = "16466629501";
 // EDIT: business name used in each request email
 const BUSINESS_NAME = "OutOfCoins";
-// EDIT: where pickup requests are emailed. Requests are sent through web3forms.com;
-// the access key below is tied to this address (it is safe to be public).
+// EDIT: where pickup requests are emailed (sent via formsubmit.co)
 const BUSINESS_EMAIL = "contact@outofcoins.com";
-const WEB3FORMS_KEY = "5d924baf-4edc-4012-8209-325e93374bfb";
 
 // ---------- Phone links ----------
 const prettyPhone = (d) => {
@@ -160,14 +158,13 @@ form.addEventListener("submit", async (e) => {
   const v = valueOf;
   setSending(true);
   try {
-    const res = await fetch("https://api.web3forms.com/submit", {
+    const res = await fetch(`https://formsubmit.co/ajax/${BUSINESS_EMAIL}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        subject: `New pickup request – ${v("name")}`,
-        from_name: `${BUSINESS_NAME} website`,
-        botcheck: "",
+        _subject: `New pickup request – ${v("name")}`,
+        _template: "table",
+        _captcha: "false",
         Name: v("name"),
         Phone: prettyPhone(v("phone")),
         Address: v("address") + (v("apt") ? ", Apt " + v("apt") : ""),
@@ -178,7 +175,7 @@ form.addEventListener("submit", async (e) => {
       }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.success !== true) throw new Error(data.message || res.status);
+    if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
   } catch (err) {
     console.error("Send failed:", err);
     setSending(false);
