@@ -28,6 +28,7 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 h1, h2 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; }
 h1 { font-size: clamp(2.8rem, 9vw, 4.9rem); }
 h2 { font-size: clamp(2rem, 5.5vw, 3rem); }
+.h1-zh { margin-top: 14px; font-size: clamp(1.15rem, 2.6vw, 1.6rem); font-weight: 500; color: var(--gray-dark); letter-spacing: .14em; }
 h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
 a { color: inherit; }
 strong { font-weight: 600; }
