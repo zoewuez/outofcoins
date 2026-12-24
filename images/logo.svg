@@ -1,34 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- OutOfCoins logo: orange sock + black patent Mary Jane, painted style -->
-  <defs>
-    <filter id="paint" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="0.9" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </defs>
-  <g filter="url(#paint)">
-    <!-- sock: leg + foot -->
-    <path d="M39 6 C46 4.6 54 4.6 61 5.6 L62 44 C62.5 52 66 58 72 63.5 L29 63.5 C34 58 38.2 50 38.6 42 Z" fill="#F26A1B"/>
-    <path d="M42.5 10 L43 40" stroke="#FF9356" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
-    <path d="M57 9 L57.6 38" stroke="#D9520C" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
-
-    <!-- block heel -->
-    <path d="M24.5 76 L41.5 79 L40 96 L26.5 96 Z" fill="#0d0d0d"/>
-    <!-- shoe upper + sole (square toe) -->
-    <path d="M22 58.5 C23.5 54.5 28 54 31.5 57.5 C34 60 37 62.5 41 63 L66 62.5 C75 63.5 85 69 93.5 75.5 C97 78.5 96.5 85 93 87 L46 88.5 C38 88.5 30 86 25.5 82 C22 77 21 66 22 58.5 Z" fill="#161616"/>
-    <!-- Mary Jane strap with buckle -->
-    <path d="M39.5 62.5 C47 57 56 53.5 66.5 52.5" fill="none" stroke="#161616" stroke-width="4.8" stroke-linecap="round"/>
-    <circle cx="64.5" cy="52.8" r="1.3" fill="#fff"/>
-
-    <!-- gloss highlights -->
-    <g stroke="#fff" stroke-linecap="round" fill="none" opacity=".93">
-      <path d="M45 58.4 L55 54.8" stroke-width="1.5"/>
-      <path d="M26 61 C27 59.5 29 59 30.5 60.5" stroke-width="2.2"/>
-      <path d="M26.5 69 L27.5 78" stroke-width="2.4"/>
-      <path d="M44 70 C52 71.5 60 71.5 67 70.5" stroke-width="2.6"/>
-      <path d="M72 72.5 C78 74.5 83 77 87 80" stroke-width="2.4"/>
-      <path d="M44 83.5 L76 83" stroke-width="1.7"/>
-      <path d="M29.5 84 L30.5 92" stroke-width="1.8" opacity=".8"/>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 48 670 340">
+  <!-- OutOfCoins logo: orange high-heel pump silhouette -->
+  <!-- body -->
+  <path fill="#F28C28" d="
+    M170 62
+    C230 100 330 180 420 228
+    C450 244 475 254 492 255
+    C520 256 560 205 602 208
+    C640 212 662 258 690 284
+    C715 304 742 316 735 336
+    C728 358 690 362 650 359
+    C520 356 400 345 330 302
+    C290 278 255 218 210 216
+    C196 216 200 250 212 290
+    C222 325 232 372 218 375
+    C195 378 178 352 165 325
+    C140 278 92 220 95 140
+    C97 95 130 75 170 62 Z"/>
+  <!-- heel, one shade deeper -->
+  <path fill="#D9701A" d="
+    M207 217
+    C197 222 200 255 212 290
+    C222 325 232 372 218 375
+    C199 378 183 357 169 332
+    C186 300 199 262 207 217 Z"/>
+  <!-- inner opening line -->
+  <path fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".85"
+    d="M150 92 C230 135 330 205 430 244"/>
 </svg>
