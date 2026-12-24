@@ -29,11 +29,17 @@ const submitBtn = document.getElementById("submit-btn");
 const sendError = document.getElementById("send-error");
 const editBtn = document.getElementById("edit-btn");
 
-// Earliest pickup day = today (local time)
+// Pickup day must be tomorrow or the day after (local time)
 const dayInput = document.getElementById("day");
-const today = new Date();
-const localISO = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-dayInput.min = localISO;
+const isoFromOffset = (n) => {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+};
+const minISO = isoFromOffset(1);
+const maxISO = isoFromOffset(2);
+dayInput.min = minISO;
+dayInput.max = maxISO;
 
 // Radio groups (time, service) are read by name; text fields by id
 const valueOf = (id) => {
@@ -52,7 +58,7 @@ const checks = {
   address: (v) => (v ? "" : "Please enter the pickup address."),
   day: (v) => {
     if (!v) return "Please choose a pickup day.";
-    if (v < localISO) return "Please choose today or a later day.";
+    if (v < minISO || v > maxISO) return "Please choose tomorrow or the day after.";
     return "";
   },
   time: (v) => (v ? "" : "Please choose a preferred time."),
@@ -88,13 +94,8 @@ function recheck(target) {
   }
 }
 
-// "Today" / "Tomorrow" quick buttons fill in the date
+// "Tomorrow" / "Day after tomorrow" quick buttons fill in the date
 const chips = document.querySelectorAll("#quick-days .chip");
-const isoFromOffset = (n) => {
-  const d = new Date();
-  d.setDate(d.getDate() + n);
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-};
 const syncChips = () =>
   chips.forEach((c) => c.classList.toggle("is-on", dayInput.value === isoFromOffset(+c.dataset.offset)));
 chips.forEach((c) =>
