@@ -3,8 +3,10 @@
 // Every call/text button on the page uses this number.
 // ============================================================
 const BUSINESS_PHONE = "16466629501";
-// EDIT: business name used at the top of each text message
+// EDIT: business name used in each request email
 const BUSINESS_NAME = "OutOfCoins";
+// EDIT: where pickup requests are emailed (sent via formsubmit.co)
+const BUSINESS_EMAIL = "contact@outofcoins.com";
 
 // ---------- Phone links ----------
 const prettyPhone = (d) => {
@@ -19,17 +21,12 @@ document.querySelectorAll("[data-phone-text]").forEach((el) => {
   el.textContent = prettyPhone(BUSINESS_PHONE);
 });
 
-// iPhones use "&body=", most other phones use "?body="
-const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document;
-const smsLink = (body) =>
-  `sms:+${BUSINESS_PHONE}${isApple ? "&" : "?"}body=${encodeURIComponent(body)}`;
-
 // ---------- Form ----------
 const form = document.getElementById("pickup-form");
 const confirmation = document.getElementById("confirmation");
 const summary = document.getElementById("summary");
-const smsAgain = document.getElementById("sms-again");
-const copyBtn = document.getElementById("copy-btn");
+const submitBtn = document.getElementById("submit-btn");
+const sendError = document.getElementById("send-error");
 const editBtn = document.getElementById("edit-btn");
 
 // Earliest pickup day = today (local time)
@@ -131,8 +128,26 @@ function buildMessage() {
   return lines.join("\n");
 }
 
-form.addEventListener("submit", (e) => {
+const mailLink = (body) =>
+  `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent("Pickup request")}&body=${encodeURIComponent(body)}`;
+
+function setSending(on) {
+  submitBtn.disabled = on;
+  submitBtn.querySelector(".btn-label").textContent = on ? "Sending…" : "Send pickup request";
+}
+
+function showSendError(message) {
+  sendError.innerHTML =
+    "<strong>Sorry, your request didn't go through.</strong> " +
+    "Please try again, or " +
+    `<a href="${mailLink(message)}">email it to us</a> or ` +
+    `<a href="tel:+${BUSINESS_PHONE}">call ${prettyPhone(BUSINESS_PHONE)}</a>.`;
+  sendError.hidden = false;
+}
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  sendError.hidden = true;
   const bad = validate();
   if (bad) {
     bad.focus();
@@ -140,38 +155,46 @@ form.addEventListener("submit", (e) => {
   }
 
   const message = buildMessage();
-  summary.textContent = message;
-  smsAgain.href = smsLink(message);
+  const v = valueOf;
+  setSending(true);
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${BUSINESS_EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `New pickup request – ${v("name")}`,
+        _template: "table",
+        _captcha: "false",
+        Name: v("name"),
+        Phone: prettyPhone(v("phone")),
+        Address: v("address") + (v("apt") ? ", Apt " + v("apt") : ""),
+        "Pickup day": formatDay(v("day")),
+        "Pickup time": v("time"),
+        Service: v("service"),
+        Details: v("notes") || "(none)",
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
+  } catch (err) {
+    console.error("Send failed:", err);
+    setSending(false);
+    showSendError(message);
+    return;
+  }
+  setSending(false);
 
+  summary.textContent = message;
   form.hidden = true;
   confirmation.hidden = false;
   confirmation.scrollIntoView({ behavior: "smooth", block: "start" });
   confirmation.focus({ preventScroll: true });
-
-  // Open the texting app with the request pre-filled (phones only)
-  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || isApple) {
-    window.location.href = smsLink(message);
-  }
-});
-
-copyBtn.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(summary.textContent);
-    copyBtn.textContent = "Copied ✓";
-  } catch {
-    // Fallback: select the text so the user can copy it manually
-    const range = document.createRange();
-    range.selectNodeContents(summary);
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-    copyBtn.textContent = "Text selected. Press Copy";
-  }
-  setTimeout(() => (copyBtn.textContent = "Copy request text"), 2500);
 });
 
 editBtn.addEventListener("click", () => {
   confirmation.hidden = true;
+  form.reset();
+  syncChips();
   form.hidden = false;
   form.scrollIntoView({ behavior: "smooth", block: "start" });
 });

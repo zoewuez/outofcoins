@@ -270,6 +270,13 @@ input[type="date"] { display: block; }
 .choice input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
 [aria-invalid="true"] .choice span { border-color: #d9b99b; }
 
+.send-error {
+  background: #fdecea; border: 1.5px solid #f0b8b1; color: #7a1d16; border-radius: var(--radius-sm);
+  padding: 14px 16px; margin: 0 0 14px; font-size: 1rem;
+}
+.send-error a { color: #7a1d16; font-weight: 800; }
+.btn:disabled { opacity: .7; cursor: progress; }
+.confirm-sub { color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 0; }
 .form-note { color: var(--ink-soft); font-size: .95rem; text-align: center; margin: 14px 0 0; }
 
 /* ===== Confirmation ===== */

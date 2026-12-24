@@ -309,11 +309,12 @@
             </div>
           </fieldset>
 
-          <button type="submit" class="btn btn-primary btn-lg btn-block">
-            Continue to send by text
+          <p id="send-error" class="send-error" role="alert" hidden></p>
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-lg btn-block">
+            <span class="btn-label">Send pickup request</span>
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <p class="form-note">Your texting app will open with your request already written. Just tap <strong>Send</strong>.</p>
+          <p class="form-note">We'll get your request by email and call or text you to confirm.</p>
         </form>
 
         <!-- ================= CONFIRMATION SCREEN ================= -->
@@ -321,7 +322,8 @@
           <div class="confirm-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <h2>Almost done!</h2>
+          <h2>Request sent!</h2>
+          <p class="confirm-sub">Thank you. We've received your pickup request.</p>
 
           <div class="notice">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="#fff"/></svg>
@@ -331,21 +333,12 @@
             </div>
           </div>
 
-          <div class="send-box">
-            <p><strong>Did you tap Send in your texting app?</strong><br>
-            We only get your request once the text is sent. If the app didn't open:</p>
-            <a id="sms-again" class="btn btn-primary btn-lg btn-block" href="#">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
-              Send request by text
-            </a>
-            <button id="copy-btn" type="button" class="btn btn-ghost btn-block">Copy request text</button>
-            <p class="form-note">On a computer? Copy the text and send it to <a href="sms:+16466629501" data-phone-link="sms" data-phone-text>(646) 662-9501</a>, or just call us.</p>
-          </div>
+          <p class="form-note">Questions or changes? Call or text <a href="tel:+16466629501" data-phone-link="tel" data-phone-text>(646) 662-9501</a>.</p>
 
           <h3 class="summary-title">Your request</h3>
           <pre id="summary" class="summary"></pre>
 
-          <button id="edit-btn" type="button" class="btn btn-link">← Change my request</button>
+          <button id="edit-btn" type="button" class="btn btn-link">Send another request</button>
         </div>
       </div>
     </section>
