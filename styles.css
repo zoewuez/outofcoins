@@ -223,11 +223,18 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .col-c { grid-column: 3; }
   .col-bc { grid-column: 2 / 4; }
   .meta { grid-template-columns: 1fr; gap: 22px; padding-top: 4px; }
-  .hero { padding-top: 72px; }
-  .hero .col-c { padding-top: 4px; }
+  /* Hero: three columns share one height — tops aligned, bottoms aligned */
+  .hero { padding-top: 64px; }
+  .hero > .grid { align-items: stretch; }
+  .hero .col-a { display: flex; flex-direction: column; }
+  .hero h1 { margin-top: -0.08em; }
+  .hero .meta { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding-top: 0; }
+  .hero .col-c { display: flex; flex-direction: column; padding-top: 0; }
+  .hero .statement { font-size: clamp(1.9rem, 2.6vw, 2.5rem); line-height: 1.15; }
+  .hero-actions { margin-top: auto; padding-top: 28px; }
   .hero-actions .btn { flex: 0 0 auto; }
   .grid-2 { grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); align-items: start; }
-  .hero-images { margin-top: 32px; }
+  .hero-images { margin-top: 48px; }
   .section { padding: 56px 0 72px; }
   .hero + .section { margin-top: 72px; }
   .steps li, .list li { grid-template-columns: 17fr 48fr; padding: 20px 0; }
