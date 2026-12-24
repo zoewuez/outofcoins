@@ -109,11 +109,14 @@ strong { font-weight: 600; }
 
 /* Steps + service list: numbered rows with hairlines */
 .steps, .list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--accent); }
-.steps li, .list li {
+.steps li, .list > li {
   display: grid; grid-template-columns: 52px 1fr; gap: 6px 12px;
   padding: 18px 0; border-bottom: 1px solid var(--line);
 }
 .steps p, .list p { color: var(--gray-dark); margin-top: 2px; }
+.bullets { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: 1fr; gap: 4px 20px; }
+.bullets li { position: relative; padding-left: 16px; color: var(--gray-dark); border: 0 !important; }
+.bullets li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--accent); }
 .list .price { grid-column: 2; font-weight: 500; color: var(--ink) !important; }
 
 .facts { margin: 28px 0 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -206,6 +209,7 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .choice-row { grid-template-columns: repeat(4, 1fr); }
   .choice-grid { grid-template-columns: repeat(4, 1fr); }
   .facts { grid-template-columns: repeat(3, 1fr); }
+  .bullets { grid-template-columns: 1fr 1fr; }
   .reviews { grid-template-columns: 1fr 1fr; }
   .meta { grid-template-columns: repeat(3, 1fr); }
 }
@@ -238,11 +242,11 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .hero-images { margin-top: 48px; }
   .section { padding: 56px 0 72px; }
   .hero + .section { margin-top: 72px; }
-  .steps li, .list li { grid-template-columns: 17fr 48fr; padding: 20px 0; }
-  .steps li > div, .list li > div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
-  .list li { grid-template-columns: 17fr 48fr; }
-  .list li > div { grid-template-columns: 1fr; }
-  .list li { position: relative; }
+  .steps li, .list > li { grid-template-columns: 17fr 48fr; padding: 20px 0; }
+  .steps li > div, .list > li > div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
+  .list > li { grid-template-columns: 17fr 48fr; }
+  .list > li > div { grid-template-columns: 1fr; gap: 0; }
+  .list > li { position: relative; }
   .list .price { grid-column: 2; }
   .reviews { grid-template-columns: 1fr 1fr; }
   .site-footer .col-c { margin: 0; }
