@@ -125,6 +125,7 @@ strong { font-weight: 600; }
 .reviews { display: grid; grid-template-columns: 1fr; gap: 0 var(--gap); border-top: 2px solid var(--accent); }
 .review { padding: 20px 0 22px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
 .review blockquote { font-size: 1.12rem; line-height: 1.4; letter-spacing: -0.01em; }
+.review-wide { grid-column: 1 / -1; }
 .review figcaption { color: var(--gray); font-size: .88rem; margin-top: auto; }
 
 /* ===== Form ===== */
