@@ -38,13 +38,21 @@ const today = new Date();
 const localISO = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 dayInput.min = localISO;
 
+// Radio groups (time, service) are read by name; text fields by id
+const valueOf = (id) => {
+  const radio = form.querySelector(`input[name="${id}"]:checked`);
+  if (radio) return radio.value;
+  const el = document.getElementById(id);
+  return el && "value" in el ? el.value.trim() : "";
+};
+
 const checks = {
-  name: (v) => (v.trim() ? "" : "Please enter your name."),
+  name: (v) => (v ? "" : "Please enter your name."),
   phone: (v) => {
     const digits = v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
     return digits.length === 10 ? "" : "Please enter a 10-digit phone number.";
   },
-  address: (v) => (v.trim() ? "" : "Please enter the pickup address."),
+  address: (v) => (v ? "" : "Please enter the pickup address."),
   day: (v) => {
     if (!v) return "Please choose a pickup day.";
     if (v < localISO) return "Please choose today or a later day.";
@@ -54,29 +62,52 @@ const checks = {
   service: (v) => (v ? "" : "Please choose a service."),
 };
 
+function setError(id, msg) {
+  document.getElementById(`${id}-error`).textContent = msg;
+  document.getElementById(id).setAttribute("aria-invalid", msg ? "true" : "false");
+}
+
 function validate() {
   let firstBad = null;
   for (const [id, check] of Object.entries(checks)) {
-    const input = document.getElementById(id);
-    const msg = check(input.value);
-    document.getElementById(`${id}-error`).textContent = msg;
-    input.setAttribute("aria-invalid", msg ? "true" : "false");
-    if (msg && !firstBad) firstBad = input;
+    const msg = check(valueOf(id));
+    setError(id, msg);
+    if (msg && !firstBad) {
+      const el = document.getElementById(id);
+      firstBad = el.matches("input") ? el : el.querySelector("input");
+    }
   }
   return firstBad;
 }
 
 // Clear an error as soon as the field is fixed
-Object.keys(checks).forEach((id) => {
-  const input = document.getElementById(id);
-  const evt = input.tagName === "SELECT" || input.type === "date" ? "change" : "input";
-  input.addEventListener(evt, () => {
-    if (input.getAttribute("aria-invalid") === "true" && !checks[id](input.value)) {
-      input.setAttribute("aria-invalid", "false");
-      document.getElementById(`${id}-error`).textContent = "";
-    }
-  });
-});
+form.addEventListener("input", (e) => recheck(e.target));
+form.addEventListener("change", (e) => recheck(e.target));
+function recheck(target) {
+  const id = target.type === "radio" ? target.name : target.id;
+  if (!checks[id]) return;
+  if (document.getElementById(id).getAttribute("aria-invalid") === "true" && !checks[id](valueOf(id))) {
+    setError(id, "");
+  }
+}
+
+// "Today" / "Tomorrow" quick buttons fill in the date
+const chips = document.querySelectorAll("#quick-days .chip");
+const isoFromOffset = (n) => {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+};
+const syncChips = () =>
+  chips.forEach((c) => c.classList.toggle("is-on", dayInput.value === isoFromOffset(+c.dataset.offset)));
+chips.forEach((c) =>
+  c.addEventListener("click", () => {
+    dayInput.value = isoFromOffset(+c.dataset.offset);
+    syncChips();
+    recheck(dayInput);
+  })
+);
+dayInput.addEventListener("change", syncChips);
 
 function formatDay(iso) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -86,7 +117,7 @@ function formatDay(iso) {
 }
 
 function buildMessage() {
-  const v = (id) => document.getElementById(id).value.trim();
+  const v = valueOf;
   const lines = [
     `PICKUP REQUEST – ${BUSINESS_NAME}`,
     `Name: ${v("name")}`,
