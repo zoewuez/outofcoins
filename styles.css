@@ -209,7 +209,7 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .field-row.addr { grid-template-columns: 1fr 140px; }
   .choice-row { grid-template-columns: repeat(4, 1fr); }
   .choice-grid { grid-template-columns: repeat(3, 1fr); }
-  .facts { grid-template-columns: repeat(3, 1fr); }
+  .facts { grid-template-columns: repeat(2, 1fr); }
   .bullets { grid-template-columns: 1fr 1fr; }
   .reviews { grid-template-columns: 1fr 1fr; }
   .meta { grid-template-columns: repeat(3, 1fr); }
