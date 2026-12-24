@@ -6,11 +6,12 @@
   <title>OutOfCoins · Shoe Repair & Tailoring with Pickup in Chinatown</title>
   <meta name="description" content="Family-run shoe repair and tailoring with pickup and delivery in Chinatown, Manhattan. Ready within 48 hours.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23111'/><path d='M14 40V22h10l6 9c2 2 4 3 7 4l7 1c3 1 5 3 5 5v-1H14z' fill='white'/><rect x='12' y='40' width='42' height='5' fill='white'/></svg>">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="apple-touch-icon" href="images/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261224c">
+  <link rel="stylesheet" href="styles.css?v=20261224d">
 </head>
 <body>
 
@@ -18,7 +19,10 @@
   <header class="site-header">
     <div class="wrap grid header-grid">
       <!-- EDIT: business name -->
-      <a href="#top" class="brand">OutOfCoins</a>
+      <a href="#top" class="brand" aria-label="OutOfCoins home">
+        <img class="logo" src="images/logo.jpg" width="300" height="300" alt="">
+        <span class="brand-text"><span class="brand-en">OutOfCoins</span><span class="brand-zh" lang="zh-Hant">修鞋 · 改衣</span></span>
+      </a>
       <nav class="nav" aria-label="Sections">
         <a href="#services">Services,</a>
         <a href="#reviews">Reviews,</a>
@@ -328,7 +332,10 @@
     <div class="wrap grid">
       <div class="col-a">
         <!-- EDIT: business name -->
-        <p class="brand">OutOfCoins</p>
+        <div class="brand">
+          <img class="logo" src="images/logo.jpg" width="300" height="300" alt="">
+          <span class="brand-text"><span class="brand-en">OutOfCoins</span><span class="brand-zh" lang="zh-Hant">修鞋 · 改衣</span></span>
+        </div>
         <p class="note">Family-run shoe repair &amp; tailoring<br>Chinatown, Manhattan</p>
       </div>
       <div class="col-b meta-block">
@@ -355,6 +362,6 @@
     <a href="#request" class="sc-main">→ Request pickup</a>
   </nav>
 
-  <script src="script.js?v=20261224c"></script>
+  <script src="script.js?v=20261224d"></script>
 </body>
 </html>
